@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.example.soleclipsadoproyecto.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+   <children>
+       <TextField fx:id="txtPalabraSecreta" promptText="Escribe la palabra secreta" />
+       <Button fx:id="btnIniciar" text="Iniciar Juego" onAction="#iniciarJuego"/>
+       <Button fx:id="btnReiniciar" text="Reiniciar juego" onAction="#reiniciarJuego"/>
+      <ImageView fx:id="imgSol" fitHeight="1800.0" fitWidth="1000.0" pickOnBounds="true" preserveRatio="true" visible = "false"/>
+      <Label fx:id="lblPalabra" text="Palabra" visible = "false" />
+      <TextField fx:id="txtLetra" />
+      <Label fx:id="lblIntentos" text="Intentos: 5" visible = "false" />
+      <Label fx:id="lblComodines" text="Comodines: 3" visible = "false" />
+      <Button fx:id="btnClave" mnemonicParsing="false" onAction="#intentarLetra" text="Clave" visible = "false" />
+       <Button fx:id="btnComodin" text="Comodin" onAction="#usarComodin" visible="false"/>
+   </children>
+</VBox>
