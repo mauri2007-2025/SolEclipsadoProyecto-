@@ -1,59 +1,113 @@
 package com.example.soleclipsadoproyecto;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.image.ImageView;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
-import javafx.scene.control.Button;
-
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.paint.Color;
 
 public class HelloController {
+    @FXML
+    private VBox root;
+    @FXML
+    private VBox panelInicio;
+    @FXML
+    private VBox panelJuego;
 
+    @FXML
+    private Label lblTitulo;
     @FXML
     private Label lblPalabra;
-
-    @FXML
-    private TextField txtLetra;
-
     @FXML
     private Label lblIntentos;
-
     @FXML
     private Label lblComodines;
 
     @FXML
-    private ImageView imgSol;
-
+    private TextField txtLetra;
     @FXML
     private TextField txtPalabraSecreta;
 
     @FXML
     private Button btnClave;
-
     @FXML
     private Button btnComodin;
-
     @FXML
     private Button btnIniciar;
-
     @FXML
     private Button btnReiniciar;
 
+    @FXML
+    private ImageView imgSol;
+    @FXML
+    private ImageView imgLogo;
+
     private String palabraSecreta = "";
-    private char[] progreso = {'_', '_', '_'};
+    private char[] progreso;
 
     private int intentos = 5;
     private int comodines = 3;
 
+    @FXML
+    public void initialize() {
+
+        // Logo
+        Image logo = new Image(
+                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/Logosoleclipsado.2-removebg-preview.png")
+        );
+        imgLogo.setImage(logo);
+
+        imgLogo.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.getRoot().setStyle(
+                        "-fx-background-image: url('" +
+                                getClass().getResource("/com/example/soleclipsadoproyecto/fondosoleclipsadojuego.png").toExternalForm() +
+                                "');" +
+                                "-fx-background-size: cover;" +
+                                "-fx-background-position: center;"
+                );
+            }
+        });
+        // Ocultar panel de juego
+        panelJuego.setVisible(false);
+        panelJuego.setManaged(false);
+
+        lblIntentos.setText("Intentos: " + intentos);
+        lblComodines.setText("Comodines: " + comodines);
+
+        Font.loadFont(
+                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/PressStart2P-Regular.ttf"),
+                20
+        );
+
+        DropShadow glow1 = new DropShadow(140, Color.RED);
+        DropShadow glow2 = new DropShadow(230, Color.DARKRED);
+
+        glow1.setInput(glow2);
+
+        imgLogo.setEffect(glow1);
+
+        DropShadow glow = new DropShadow();
+        glow.setColor(Color.WHITE);
+        glow.setRadius(15);
+        glow.setSpread(0.6);
+
+        lblTitulo.setEffect(glow);
+
+    }
+
     private void actualizarPalabra() {
-        String texto = "";
+        StringBuilder texto = new StringBuilder();
 
         for (char c : progreso) {
-            texto += c + " ";
+            texto.append(c).append(" ");
         }
 
-        lblPalabra.setText(texto);
+        lblPalabra.setText(texto.toString());
     }
 
     private void actualizarSol() {
@@ -83,31 +137,47 @@ public class HelloController {
         Image imagen = new Image(
                 getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/" + ruta)
         );
+
         imgSol.setImage(imagen);
     }
 
     @FXML
-    public void initialize() {
-        actualizarPalabra();
+    public void iniciarJuego() {
+
+        palabraSecreta = txtPalabraSecreta.getText().toUpperCase();
+
+        if (palabraSecreta.isEmpty()) return;
+
+        progreso = new char[palabraSecreta.length()];
+        for (int i = 0; i < progreso.length; i++) {
+            progreso[i] = '_';
+        }
+
+        intentos = 5;
+        comodines = 3;
+
         lblIntentos.setText("Intentos: " + intentos);
         lblComodines.setText("Comodines: " + comodines);
+
+        actualizarPalabra();
         actualizarSol();
-        txtLetra.setVisible(false);
-        lblPalabra.setVisible(false);
-        lblIntentos.setVisible(false);
-        lblComodines.setVisible(false);
-        imgSol.setVisible(false);
-        btnReiniciar.setVisible(false);
-        btnReiniciar.setManaged(false);
-        btnClave.setVisible(false);
-        btnComodin.setVisible(false);
+
+        // Cambiar pantalla
+        panelInicio.setVisible(false);
+        panelInicio.setManaged(false);
+
+        panelJuego.setVisible(true);
+        panelJuego.setManaged(true);
+
+        txtPalabraSecreta.clear();
+
+        root.setStyle("-fx-background-color: black;");
     }
 
     @FXML
     protected void intentarLetra() {
 
         String texto = txtLetra.getText().toUpperCase();
-
         if (texto.isEmpty()) return;
 
         char letra = texto.charAt(0);
@@ -125,11 +195,12 @@ public class HelloController {
             lblIntentos.setText("Intentos: " + intentos);
             actualizarSol();
         }
-        actualizarPalabra();
 
+        actualizarPalabra();
         txtLetra.clear();
+
         if (new String(progreso).equals(palabraSecreta)) {
-            lblPalabra.setText("¡Has acertado, felicidades!");
+            lblPalabra.setText("¡Has acertado!");
             terminarJuego();
         }
 
@@ -140,88 +211,15 @@ public class HelloController {
     }
 
     @FXML
-    public void reiniciarJuego() {
-
-        palabraSecreta = "";
-        progreso = new char[]{'_','_','_'};
-
-        intentos = 5;
-        comodines = 3;
-
-        lblIntentos.setText("Intentos: " + intentos);
-        lblComodines.setText("Comodines: " + comodines);
-        lblPalabra.setText("");
-
-        txtLetra.clear();
-        txtPalabraSecreta.clear();
-
-        txtPalabraSecreta.setVisible(true);
-        btnIniciar.setVisible(true);
-
-        txtLetra.setVisible(false);
-        lblIntentos.setVisible(false);
-        lblComodines.setVisible(false);
-        btnComodin.setVisible(false);
-        btnClave.setVisible(false);
-        btnReiniciar.setVisible(false);
-
-        txtLetra.setDisable(false);
-        btnClave.setDisable(false);
-        btnComodin.setDisable(false);
-
-        actualizarSol();
-    }
-
-    @FXML
-    public void iniciarJuego() {
-
-        palabraSecreta = txtPalabraSecreta.getText().toUpperCase();
-
-        progreso = new char[palabraSecreta.length()];
-
-        for (int i = 0; i < progreso.length; i++) {
-            progreso[i] = '_';
-        }
-
-        intentos = 5;
-
-        lblIntentos.setText("Intentos: " + intentos);
-
-        actualizarPalabra();
-        actualizarSol();
-
-        imgSol.setVisible(true);
-        lblPalabra.setVisible(true);
-        txtLetra.setVisible(true);
-        lblIntentos.setVisible(true);
-        lblComodines.setVisible(true);
-        btnClave.setVisible(true);
-        btnComodin.setVisible(true);
-        txtPalabraSecreta.setVisible(false);
-        btnIniciar.setVisible(false);
-        txtPalabraSecreta.clear();
-    }
-
-    @FXML
     public void usarComodin() {
 
         if (comodines <= 0) return;
 
-        // Buscar posiciones ocultas
-        int totalOcultas = 0;
-        for (char c : progreso) {
-            if (c == '_') totalOcultas++;
-        }
-
-        if (totalOcultas == 0) return;
-
-        // Elegir una posición oculta al azar
         int posicion;
         do {
             posicion = (int) (Math.random() * palabraSecreta.length());
         } while (progreso[posicion] != '_');
 
-        // Revelar letra
         progreso[posicion] = palabraSecreta.charAt(posicion);
 
         comodines--;
@@ -230,21 +228,40 @@ public class HelloController {
         if (comodines == 0) {
             btnComodin.setDisable(true);
         }
+
         actualizarPalabra();
     }
 
-        private void terminarJuego() {
-            // bloquear entrada
-            txtLetra.setDisable(true);
+    @FXML
+    public void reiniciarJuego() {
 
-            // desactivar botones
-            btnClave.setDisable(true);
-            btnComodin.setDisable(true);
+        palabraSecreta = "";
+        progreso = null;
 
-            // mostrar reiniciar
-            btnReiniciar.setVisible(true);
-            btnReiniciar.setManaged(true);
+        intentos = 5;
+        comodines = 3;
 
+        txtLetra.clear();
+        txtPalabraSecreta.clear();
+
+        btnComodin.setDisable(false);
+        btnClave.setDisable(false);
+        txtLetra.setDisable(false);
+
+        // Volver a pantalla inicial
+        panelInicio.setVisible(true);
+        panelInicio.setManaged(true);
+
+        panelJuego.setVisible(false);
+        panelJuego.setManaged(false);
+    }
+
+    private void terminarJuego() {
+
+        txtLetra.setDisable(true);
+        btnClave.setDisable(true);
+        btnComodin.setDisable(true);
+
+        btnReiniciar.setVisible(true);
     }
 }
-
