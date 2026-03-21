@@ -22,7 +22,7 @@
         <Label fx:id="lblTitulo" style="-fx-font-family: 'Press Start 2P'; -fx-font-size: 60px; -fx-text-fill: #000000; -fx-font-weight: bold;" text="SOL ECLIPSADO" />
 
         <TextField fx:id="txtPalabraSecreta" promptText="Por favor ingrese la palabra secreta" style="-fx-background-color: black;                   -fx-text-fill: #ffffff;                   -fx-border-color: #ffffff;                   -fx-border-width: 2;                   -fx-font-family: 'Press Start 2P';" />
-
+        <Label fx:id="lblMensaje" text="" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-family: 'Press Start 2P';"/>
         <Button fx:id="btnIniciar" onAction="#iniciarJuego" style="-fx-font-family: 'Press Start 2P';                -fx-font-size: 25px;                -fx-background-color: #111;                -fx-text-fill: #fcf7f7;                -fx-border-color: #fbfafa;                -fx-border-width: 2;" text="INICIAR JUEGO" />
 
     </VBox>

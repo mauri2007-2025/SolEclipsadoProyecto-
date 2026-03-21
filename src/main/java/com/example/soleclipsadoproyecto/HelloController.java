@@ -21,7 +21,8 @@ public class HelloController {
     private VBox panelInicio;
     @FXML
     private VBox panelJuego;
-
+    @FXML
+    private Font fuentePixel;
     @FXML
     private Label lblTitulo;
     @FXML
@@ -33,6 +34,9 @@ public class HelloController {
 
     @FXML
     private TextField txtPalabraSecreta;
+
+    @FXML
+    private Label lblMensaje;
 
     @FXML
     private Button btnComodin;
@@ -80,7 +84,7 @@ public class HelloController {
 
         Font.loadFont(
                 getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/PressStart2P-Regular.ttf"),
-                20
+                24
         );
 
         DropShadow glow1 = new DropShadow(140, Color.RED);
@@ -111,7 +115,7 @@ public class HelloController {
             TextField campo = (TextField) hboxLetras.getChildren().get(i);
 
             if (progreso[i] != '_' && campo.getText().isEmpty()) {
-                campo.setText(String.valueOf(progreso[i]));
+                campo.setText(String.valueOf(progreso[i]).toLowerCase());
             }
         }
     }
@@ -139,15 +143,22 @@ public class HelloController {
 
         palabraSecreta = txtPalabraSecreta.getText().toUpperCase();
 
+        if (palabraSecreta.contains(" ")) {
+            lblMensaje.setText("¡No se permiten espacios!");
+            return;
+        }
+
         if (palabraSecreta.length() < 6 || palabraSecreta.length() > 12) {
-            lblTitulo.setText("Debe tener entre 6 y 12 letras");
+            lblMensaje.setText("¡Debe tener entre 6 y 12 letras!");
             return;
         }
 
         if (!palabraSecreta.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]+")) {
-            lblTitulo.setText("Solo se permiten letras");
+            lblMensaje.setText("¡Solo se permiten letras sin acento!");
             return;
         }
+
+        lblMensaje.setText("");
 
         progreso = new char[palabraSecreta.length()];
 
@@ -160,13 +171,29 @@ public class HelloController {
         lblComodines.setText("Comodines: " + comodines);
 
         hboxLetras.getChildren().clear();
+        hboxLetras.setSpacing(15);
 
         for (int i = 0; i < palabraSecreta.length(); i++) {
 
             TextField campo = new TextField();
-            campo.setPrefWidth(40);
-            campo.setFont(Font.font(18));
+
+            campo.setPrefWidth(50);
+            campo.setPrefHeight(40);
+
+
+            campo.setFont(fuentePixel);
             campo.setAlignment(javafx.geometry.Pos.CENTER);
+            campo.setStyle(
+                    "-fx-background-color: transparent;" +
+                            "-fx-text-fill: white;" +
+                            "-fx-border-color: red;" +
+                            "-fx-border-width: 0 0 3 0;"
+            );
+
+            DropShadow glowCampo = new DropShadow();
+            glowCampo.setColor(Color.RED);
+            glowCampo.setRadius(10);
+            campo.setEffect(glowCampo);
 
             int index = i;
 
@@ -204,9 +231,6 @@ public class HelloController {
 
                 actualizarPalabra();
 
-                if (index + 1 < hboxLetras.getChildren().size()) {
-                    ((TextField) hboxLetras.getChildren().get(index + 1)).requestFocus();
-                }
 
                 if (new String(progreso).equals(palabraSecreta)) {
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -290,6 +314,14 @@ public class HelloController {
 
         panelJuego.setVisible(false);
         panelJuego.setManaged(false);
+
+        root.setStyle(
+                "-fx-background-image: url('" +
+                        getClass().getResource("/com/example/soleclipsadoproyecto/fondosoleclipsadojuego.png").toExternalForm() +
+                        "');" +
+                        "-fx-background-size: cover;" +
+                        "-fx-background-position: center;"
+        );
     }
 
     private void terminarJuego() {
