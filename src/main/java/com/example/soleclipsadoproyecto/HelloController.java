@@ -5,10 +5,14 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
+
+import java.util.Arrays;
+import java.util.Objects;
 
 public class HelloController {
     @FXML
@@ -21,19 +25,15 @@ public class HelloController {
     @FXML
     private Label lblTitulo;
     @FXML
-    private Label lblPalabra;
+    private HBox hboxLetras;
     @FXML
     private Label lblIntentos;
     @FXML
     private Label lblComodines;
 
     @FXML
-    private TextField txtLetra;
-    @FXML
     private TextField txtPalabraSecreta;
 
-    @FXML
-    private Button btnClave;
     @FXML
     private Button btnComodin;
     @FXML
@@ -55,9 +55,8 @@ public class HelloController {
     @FXML
     public void initialize() {
 
-        // Logo
         Image logo = new Image(
-                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/Logosoleclipsado.2-removebg-preview.png")
+                Objects.requireNonNull(getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/Logosoleclipsado.2-removebg-preview.png"))
         );
         imgLogo.setImage(logo);
 
@@ -100,42 +99,36 @@ public class HelloController {
 
     }
 
+    @FXML
     private void actualizarPalabra() {
-        StringBuilder texto = new StringBuilder();
 
-        for (char c : progreso) {
-            texto.append(c).append(" ");
+        if (hboxLetras.getChildren().isEmpty()) return;
+
+        for (int i = 0; i < progreso.length; i++) {
+
+            if (i >= hboxLetras.getChildren().size()) break;
+
+            TextField campo = (TextField) hboxLetras.getChildren().get(i);
+
+            if (progreso[i] != '_' && campo.getText().isEmpty()) {
+                campo.setText(String.valueOf(progreso[i]));
+            }
         }
-
-        lblPalabra.setText(texto.toString());
     }
 
     private void actualizarSol() {
-        String ruta = "";
-
-        switch (intentos) {
-            case 5:
-                ruta = "soleclipsado.0.jpeg";
-                break;
-            case 4:
-                ruta = "soleclipsado.1.jpeg";
-                break;
-            case 3:
-                ruta = "soleclipsado.2.jpeg";
-                break;
-            case 2:
-                ruta = "soleclipsado.3.jpeg";
-                break;
-            case 1:
-                ruta = "soleclipsado.4.jpeg";
-                break;
-            case 0:
-                ruta = "soleclipsado.5.jpeg";
-                break;
-        }
+        String ruta = switch (intentos) {
+            case 5 -> "soleclipsado.0.jpeg";
+            case 4 -> "soleclipsado.1.jpeg";
+            case 3 -> "soleclipsado.2.jpeg";
+            case 2 -> "soleclipsado.3.jpeg";
+            case 1 -> "soleclipsado.4.jpeg";
+            case 0 -> "soleclipsado.5.jpeg";
+            default -> "";
+        };
 
         Image imagen = new Image(
-                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/" + ruta)
+                Objects.requireNonNull(getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/" + ruta))
         );
 
         imgSol.setImage(imagen);
@@ -146,12 +139,19 @@ public class HelloController {
 
         palabraSecreta = txtPalabraSecreta.getText().toUpperCase();
 
-        if (palabraSecreta.isEmpty()) return;
+        if (palabraSecreta.length() < 6 || palabraSecreta.length() > 12) {
+            lblTitulo.setText("Debe tener entre 6 y 12 letras");
+            return;
+        }
+
+        if (!palabraSecreta.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]+")) {
+            lblTitulo.setText("Solo se permiten letras");
+            return;
+        }
 
         progreso = new char[palabraSecreta.length()];
-        for (int i = 0; i < progreso.length; i++) {
-            progreso[i] = '_';
-        }
+
+        Arrays.fill(progreso, '_');
 
         intentos = 5;
         comodines = 3;
@@ -159,10 +159,80 @@ public class HelloController {
         lblIntentos.setText("Intentos: " + intentos);
         lblComodines.setText("Comodines: " + comodines);
 
+        hboxLetras.getChildren().clear();
+
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+
+            TextField campo = new TextField();
+            campo.setPrefWidth(40);
+            campo.setFont(Font.font(18));
+            campo.setAlignment(javafx.geometry.Pos.CENTER);
+
+            int index = i;
+
+            campo.textProperty().addListener((obs, oldText, newText) -> {
+
+                if (newText.length() > 1) {
+                    campo.setText(newText.substring(0, 1));
+                    return;
+                }
+
+                if (!newText.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]")) {
+                    campo.clear();
+                    return;
+                }
+
+                char letra = newText.toUpperCase().charAt(0);
+                boolean acierto = false;
+
+                if (normalizar(palabraSecreta.charAt(index)) == normalizar(letra)) {
+                    progreso[index] = palabraSecreta.charAt(index);
+                    acierto = true;
+                } else {
+                    campo.clear();
+                }
+
+                if (acierto) {
+                    campo.setEditable(false);
+                }
+
+                if (!acierto) {
+                    intentos--;
+                    lblIntentos.setText("Intentos: " + intentos);
+                    actualizarSol();
+                }
+
+                actualizarPalabra();
+
+                if (index + 1 < hboxLetras.getChildren().size()) {
+                    ((TextField) hboxLetras.getChildren().get(index + 1)).requestFocus();
+                }
+
+                if (new String(progreso).equals(palabraSecreta)) {
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Juego terminado");
+                    alert.setHeaderText(null);
+                    alert.setContentText("¡Has ganado!");
+                    alert.showAndWait();
+                    terminarJuego();
+                }
+
+                if (intentos == 0) {
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Juego terminado");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Perdiste. La palabra era: " + palabraSecreta);
+                    alert.showAndWait();
+                    terminarJuego();
+                }
+            });
+
+            hboxLetras.getChildren().add(campo);
+        }
+
         actualizarPalabra();
         actualizarSol();
 
-        // Cambiar pantalla
         panelInicio.setVisible(false);
         panelInicio.setManaged(false);
 
@@ -175,47 +245,12 @@ public class HelloController {
     }
 
     @FXML
-    protected void intentarLetra() {
-
-        String texto = txtLetra.getText().toUpperCase();
-        if (texto.isEmpty()) return;
-
-        char letra = texto.charAt(0);
-        boolean acierto = false;
-
-        for (int i = 0; i < palabraSecreta.length(); i++) {
-            if (palabraSecreta.charAt(i) == letra) {
-                progreso[i] = letra;
-                acierto = true;
-            }
-        }
-
-        if (!acierto) {
-            intentos--;
-            lblIntentos.setText("Intentos: " + intentos);
-            actualizarSol();
-        }
-
-        actualizarPalabra();
-        txtLetra.clear();
-
-        if (new String(progreso).equals(palabraSecreta)) {
-            lblPalabra.setText("¡Has acertado!");
-            terminarJuego();
-        }
-
-        if (intentos == 0) {
-            lblPalabra.setText("¿A donde se fue la luz?");
-            terminarJuego();
-        }
-    }
-
-    @FXML
     public void usarComodin() {
 
         if (comodines <= 0) return;
 
         int posicion;
+        if (!new String(progreso).contains("_")) return;
         do {
             posicion = (int) (Math.random() * palabraSecreta.length());
         } while (progreso[posicion] != '_');
@@ -235,20 +270,21 @@ public class HelloController {
     @FXML
     public void reiniciarJuego() {
 
+        System.out.println("Reiniciando...");
+
         palabraSecreta = "";
         progreso = null;
 
         intentos = 5;
         comodines = 3;
 
-        txtLetra.clear();
-        txtPalabraSecreta.clear();
+        lblIntentos.setText("Intentos: " + intentos);
+        lblComodines.setText("Comodines: " + comodines);
+
+        hboxLetras.getChildren().clear();
 
         btnComodin.setDisable(false);
-        btnClave.setDisable(false);
-        txtLetra.setDisable(false);
 
-        // Volver a pantalla inicial
         panelInicio.setVisible(true);
         panelInicio.setManaged(true);
 
@@ -258,10 +294,25 @@ public class HelloController {
 
     private void terminarJuego() {
 
-        txtLetra.setDisable(true);
-        btnClave.setDisable(true);
+        for (var nodo : hboxLetras.getChildren()) {
+            ((TextField) nodo).setEditable(false);
+        }
+
         btnComodin.setDisable(true);
 
         btnReiniciar.setVisible(true);
     }
+
+    private char normalizar(char c) {
+        c = Character.toLowerCase(c);
+
+        if (c == 'á') return 'a';
+        if (c == 'é') return 'e';
+        if (c == 'í') return 'i';
+        if (c == 'ó') return 'o';
+        if (c == 'ú') return 'u';
+
+        return c;
+    }
+
 }
