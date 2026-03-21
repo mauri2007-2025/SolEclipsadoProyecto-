@@ -5,10 +5,14 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" spacing="20" style="-fx-background-color: black;"
+<VBox  fx:id ="root" alignment="CENTER" spacing="20"
       xmlns:fx="http://javafx.com/fxml/1"
       xmlns="http://javafx.com/javafx/25"
-      fx:controller="com.example.soleclipsadoproyecto.HelloController">
+      fx:controller="com.example.soleclipsadoproyecto.HelloController"
+      style="-fx-background-image: url('/com/example/soleclipsadoproyecto/fondosoleclipsadojuego.png');
+             -fx-background-size: cover;
+             -fx-background-position: center;
+             -fx-background-color: black;">
 
     <padding>
         <Insets top="20" bottom="20" left="20" right="20"/>
@@ -17,21 +21,20 @@
     <!-- ================= INICIO ================= -->
     <VBox fx:id="panelInicio" alignment="CENTER" spacing="15">
 
-        <ImageView fx:id="imgLogo" fitWidth="350" fitHeight="350" preserveRatio="true"/>
+        <ImageView fx:id="imgLogo" fitWidth="400" fitHeight="400" preserveRatio="true"/>
 
         <Label fx:id="lblTitulo" text="SOL ECLIPSADO"
-               style="-fx-font-family: 'Press Start 2P'; -fx-font-size: 45px; -fx-text-fill: #DC143C;" />
+               style="-fx-font-family: 'Press Start 2P'; -fx-font-size: 60px; -fx-text-fill: #000000; -fx-font-weight: bold;" />
 
         <TextField fx:id="txtPalabraSecreta"
                    promptText="Por favor ingrese la palabra secreta"
                    style="-fx-background-color: black;
                   -fx-text-fill: #ffffff;
-                  -fx-border-color: #DC143C;
+                  -fx-border-color: #ffffff;
                   -fx-border-width: 2;
                   -fx-font-family: 'Press Start 2P';"/>
 
         <Button fx:id="btnIniciar" text="INICIAR JUEGO" onAction="#iniciarJuego"
-                onMouseEntered="#hoverOn"
                 style="-fx-font-family: 'Press Start 2P';
                -fx-font-size: 25px;
                -fx-background-color: #111;
@@ -60,7 +63,6 @@
 
         <HBox alignment="CENTER" spacing="10">
             <Button fx:id="btnClave" text="Clave" onAction="#intentarLetra"
-                    onMouseEntered="#hoverOn"
 
             style="-fx-font-family: 'Press Start 2P';
             -fx-font-size: 25px;
@@ -69,7 +71,6 @@
             -fx-border-color: #fbfafa;
             -fx-border-width: 2;" />
             <Button fx:id="btnComodin" text="Comodin" onAction="#usarComodin"
-                    onMouseEntered="#hoverOn"
 
                     style="-fx-font-family: 'Press Start 2P';
                -fx-font-size: 25px;
@@ -90,7 +91,6 @@
               -fx-text-fill: white;"/>
 
         <Button fx:id="btnReiniciar" text="Reiniciar juego" onAction="#reiniciarJuego"
-                onMouseEntered="#hoverOn"
 
                 style="-fx-font-family: 'Press Start 2P';
                -fx-font-size: 25px;

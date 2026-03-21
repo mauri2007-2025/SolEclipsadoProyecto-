@@ -7,9 +7,12 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.paint.Color;
 
 public class HelloController {
-
+    @FXML
+    private VBox root;
     @FXML
     private VBox panelInicio;
     @FXML
@@ -50,21 +53,25 @@ public class HelloController {
     private int comodines = 3;
 
     @FXML
-    public void hoverOn(javafx.scene.input.MouseEvent e) {
-        ((Button) e.getSource()).setStyle(
-                "-fx-background-color: black; -fx-text-fill: #DC143C; -fx-font-family: 'Press Start 2P';"
-        );
-    }
-
-    @FXML
     public void initialize() {
 
         // Logo
         Image logo = new Image(
-                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/Logosoleclipsado.1.jpg")
+                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/Logosoleclipsado.2-removebg-preview.png")
         );
         imgLogo.setImage(logo);
 
+        imgLogo.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.getRoot().setStyle(
+                        "-fx-background-image: url('" +
+                                getClass().getResource("/com/example/soleclipsadoproyecto/fondosoleclipsadojuego.png").toExternalForm() +
+                                "');" +
+                                "-fx-background-size: cover;" +
+                                "-fx-background-position: center;"
+                );
+            }
+        });
         // Ocultar panel de juego
         panelJuego.setVisible(false);
         panelJuego.setManaged(false);
@@ -76,6 +83,21 @@ public class HelloController {
                 getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/PressStart2P-Regular.ttf"),
                 20
         );
+
+        DropShadow glow1 = new DropShadow(140, Color.RED);
+        DropShadow glow2 = new DropShadow(230, Color.DARKRED);
+
+        glow1.setInput(glow2);
+
+        imgLogo.setEffect(glow1);
+
+        DropShadow glow = new DropShadow();
+        glow.setColor(Color.WHITE);
+        glow.setRadius(15);
+        glow.setSpread(0.6);
+
+        lblTitulo.setEffect(glow);
+
     }
 
     private void actualizarPalabra() {
@@ -148,6 +170,8 @@ public class HelloController {
         panelJuego.setManaged(true);
 
         txtPalabraSecreta.clear();
+
+        root.setStyle("-fx-background-color: black;");
     }
 
     @FXML
