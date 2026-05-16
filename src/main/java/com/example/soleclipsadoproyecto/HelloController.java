@@ -151,7 +151,7 @@ public class HelloController {
             return;
         }
 
-        if (!palabraSecreta.matches("\"[a-zA-Z\\\\u00E1\\\\u00E9\\\\u00ED\\\\u00F3\\\\u00FA\\\\u00C1\\\\u00C9\\\\u00CD\\\\u00D3\\\\u00DAñÑ]+\"+")) {
+        if (!palabraSecreta.matches("[A-ZÁÉÍÓÚÑ]+")) {
             lblMensaje.setText("¡Solo se permiten letras, no se permiten números!");
             return;
         }
@@ -202,7 +202,11 @@ public class HelloController {
                     return;
                 }
 
-                if (!newText.matches("\"[a-zA-Z\\\\u00E1\\\\u00E9\\\\u00ED\\\\u00F3\\\\u00FA\\\\u00C1\\\\u00C9\\\\u00CD\\\\u00D3\\\\u00DAñÑ]+\"")) {
+                if (newText.isEmpty()) {
+                    return;
+                }
+
+                if (!newText.matches("[A-ZÁÉÍÓÚÑa-záéíóúñ]+")) {
                     campo.clear();
                     return;
                 }
@@ -329,11 +333,11 @@ public class HelloController {
     private char normalizar(char c) {
         c = Character.toLowerCase(c);
 
-        if (c == '\u00E1') return 'a';
-        if (c == '\u00E9') return 'e';
-        if (c == '\u00ED') return 'i';
-        if (c == '\u00F3') return 'o';
-        if (c == '\u00FA') return 'u';
+        if (c == 'á') return 'a';
+        if (c == 'é') return 'e';
+        if (c == 'í') return 'i';
+        if (c == 'ó') return 'o';
+        if (c == 'ú') return 'u';
 
 
         return c;
