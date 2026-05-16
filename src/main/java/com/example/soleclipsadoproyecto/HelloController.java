@@ -73,7 +73,6 @@ public class HelloController {
                 );
             }
         });
-        // Ocultar panel de juego
         panelJuego.setVisible(false);
         panelJuego.setManaged(false);
 
@@ -358,7 +357,6 @@ public class HelloController {
         texto.setStyle("-fx-font-size: 20px; -fx-text-fill: white;");
         btn.setStyle("-fx-font-size: 18px;");
 
-        // 🎮 usar tu fuente pixel
         titulo.setFont(fuentePixel);
         texto.setFont(fuentePixel);
         btn.setFont(fuentePixel);
