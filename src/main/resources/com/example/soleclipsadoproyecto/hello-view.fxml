@@ -31,17 +31,17 @@
     <VBox fx:id="panelJuego" alignment="CENTER" spacing="10">
 
         <ImageView fx:id="imgSol" fitHeight="300" preserveRatio="true" />
-      <HBox fx:id="hboxLetras" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: black; -fx-border-color: red; -fx-border-width: 3;" />
+      <HBox fx:id="hboxLetras"  alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: black; -fx-border-color: red; -fx-border-width: 3;" />
 
-        <HBox alignment="CENTER" fillHeight="false" spacing="10">
+        <HBox alignment="CENTER" fillHeight="false" spacing="10" >
             <Button fx:id="btnComodin" onAction="#usarComodin" style="-fx-font-family: 'Press Start 2P';                -fx-font-size: 25px;                -fx-background-color: #111;                -fx-text-fill: #fcf7f7;                -fx-border-color: #fbfafa;                -fx-border-width: 2;" text="Comodin" />
         </HBox>
 
-        <Label fx:id="lblIntentos" style="-fx-font-family: 'Press Start 2P';               -fx-font-size: 20px;               -fx-text-fill: white;" />
+        <Label fx:id="lblIntentos" style="-fx-font-family: 'Press Start 2P';               -fx-font-size: 20px;               -fx-text-fill: #DC143C;" />
 
-        <Label fx:id="lblComodines" style="-fx-font-family: 'Press Start 2P';               -fx-font-size: 20px;               -fx-text-fill: white;" />
+        <Label fx:id="lblComodines" style="-fx-font-family: 'Press Start 2P';               -fx-font-size: 20px;               -fx-text-fill: #DC143C;" />
 
-        <Button fx:id="btnReiniciar" onAction="#reiniciarJuego" style="-fx-font-family: 'Press Start 2P';                -fx-font-size: 25px;                -fx-background-color: #111;                -fx-text-fill: #fcf7f7;                -fx-border-color: #fbfafa;                -fx-border-width: 2;" text="Reiniciar juego" />
+        <Button fx:id="btnReiniciar" onAction="#reiniciarJuego" style="-fx-font-family: 'Press Start 2P';                -fx-font-size: 23px;                -fx-background-color: #111;                -fx-text-fill: #fcf7f7;                -fx-border-color: #fbfafa;                -fx-border-width: 2;" text="Reiniciar juego" />
 
     </VBox>
 

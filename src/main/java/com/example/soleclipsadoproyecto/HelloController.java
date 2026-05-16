@@ -4,13 +4,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
-
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.geometry.Pos;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -41,8 +42,6 @@ public class HelloController {
     @FXML
     private Button btnComodin;
     @FXML
-    private Button btnIniciar;
-    @FXML
     private Button btnReiniciar;
 
     @FXML
@@ -58,7 +57,6 @@ public class HelloController {
 
     @FXML
     public void initialize() {
-
         Image logo = new Image(
                 Objects.requireNonNull(getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/Logosoleclipsado.2-removebg-preview.png"))
         );
@@ -82,11 +80,11 @@ public class HelloController {
         lblIntentos.setText("Intentos: " + intentos);
         lblComodines.setText("Comodines: " + comodines);
 
-        Font.loadFont(
-                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/PressStart2P-Regular.ttf"),
-                24
+        fuentePixel = Font.loadFont(
+                getClass().getResourceAsStream("/com/example/soleclipsadoproyecto/PressStart2P.ttf"),
+                20
         );
-
+        System.out.println(getClass().getResource("/com/example/soleclipsadoproyecto/PressStart2P.ttf"));
         DropShadow glow1 = new DropShadow(140, Color.RED);
         DropShadow glow2 = new DropShadow(230, Color.DARKRED);
 
@@ -153,8 +151,8 @@ public class HelloController {
             return;
         }
 
-        if (!palabraSecreta.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]+")) {
-            lblMensaje.setText("¡Solo se permiten letras sin acento!");
+        if (!palabraSecreta.matches("\"[a-zA-Z\\\\u00E1\\\\u00E9\\\\u00ED\\\\u00F3\\\\u00FA\\\\u00C1\\\\u00C9\\\\u00CD\\\\u00D3\\\\u00DAñÑ]+\"+")) {
+            lblMensaje.setText("¡Solo se permiten letras, no se permiten números!");
             return;
         }
 
@@ -204,7 +202,7 @@ public class HelloController {
                     return;
                 }
 
-                if (!newText.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]")) {
+                if (!newText.matches("\"[a-zA-Z\\\\u00E1\\\\u00E9\\\\u00ED\\\\u00F3\\\\u00FA\\\\u00C1\\\\u00C9\\\\u00CD\\\\u00D3\\\\u00DAñÑ]+\"")) {
                     campo.clear();
                     return;
                 }
@@ -233,20 +231,13 @@ public class HelloController {
 
 
                 if (new String(progreso).equals(palabraSecreta)) {
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Juego terminado");
-                    alert.setHeaderText(null);
-                    alert.setContentText("¡Has ganado!");
-                    alert.showAndWait();
+                    mostrarPopup("GANASTE", "¡Has ganado, lograste acertar la palabra secreta!");
                     terminarJuego();
+                    return;
                 }
 
                 if (intentos == 0) {
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Juego terminado");
-                    alert.setHeaderText(null);
-                    alert.setContentText("Perdiste. La palabra era: " + palabraSecreta);
-                    alert.showAndWait();
+                    mostrarPopup("PERDISTE", "La palabra era: " + palabraSecreta);
                     terminarJuego();
                 }
             });
@@ -338,13 +329,53 @@ public class HelloController {
     private char normalizar(char c) {
         c = Character.toLowerCase(c);
 
-        if (c == 'á') return 'a';
-        if (c == 'é') return 'e';
-        if (c == 'í') return 'i';
-        if (c == 'ó') return 'o';
-        if (c == 'ú') return 'u';
+        if (c == '\u00E1') return 'a';
+        if (c == '\u00E9') return 'e';
+        if (c == '\u00ED') return 'i';
+        if (c == '\u00F3') return 'o';
+        if (c == '\u00FA') return 'u';
+
 
         return c;
+
+    }
+
+    private void mostrarPopup(String tituloTexto, String mensajeTexto) {
+
+        Stage stage = new Stage();
+        stage.setTitle(tituloTexto);
+        VBox root = new VBox(20);
+
+        Label titulo = new Label(tituloTexto);
+        Label texto = new Label(mensajeTexto);
+        Button btn = new Button("Reintentar");
+
+        titulo.setStyle("-fx-font-size: 30px; -fx-text-fill: red;");
+        texto.setStyle("-fx-font-size: 20px; -fx-text-fill: white;");
+        btn.setStyle("-fx-font-size: 18px;");
+
+        // 🎮 usar tu fuente pixel
+        titulo.setFont(fuentePixel);
+        texto.setFont(fuentePixel);
+        btn.setFont(fuentePixel);
+
+        root.setStyle("-fx-background-color: black; -fx-padding: 30;");
+        root.setAlignment(Pos.CENTER);
+
+        btn.setOnAction(e -> {
+            stage.close();
+            reiniciarJuego();
+        });
+
+        root.getChildren().addAll(titulo, texto, btn);
+
+        Scene scene = new Scene(root, 400, 250);
+
+        stage.setScene(scene);
+
+        stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+
+        stage.show();
     }
 
 }

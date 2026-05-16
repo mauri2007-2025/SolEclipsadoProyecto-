@@ -1,0 +1,371 @@
+<html>
+<head>
+<title>HelloController.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+HelloController.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">soleclipsadoproyecto</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">fxml</span><span class="s2">.</span><span class="s1">FXML</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">control</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">Image</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">ImageView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">input</span><span class="s2">.</span><span class="s1">MouseEvent</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">HBox</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">VBox</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">Font</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">effect</span><span class="s2">.</span><span class="s1">DropShadow</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">paint</span><span class="s2">.</span><span class="s1">Color</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Arrays</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Objects</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">HelloController </span><span class="s2">{</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">VBox root</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">VBox panelInicio</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">VBox panelJuego</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Font fuentePixel</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Label lblTitulo</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">HBox hboxLetras</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Label lblIntentos</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Label lblComodines</span><span class="s2">;</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">TextField txtPalabraSecreta</span><span class="s2">;</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Label lblMensaje</span><span class="s2">;</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Button btnComodin</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Button btnIniciar</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">Button btnReiniciar</span><span class="s2">;</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">ImageView imgSol</span><span class="s2">;</span>
+    <span class="s1">@FXML</span>
+    <span class="s0">private </span><span class="s1">ImageView imgLogo</span><span class="s2">;</span>
+
+    <span class="s0">private </span><span class="s1">String palabraSecreta </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+    <span class="s0">private char</span><span class="s2">[] </span><span class="s1">progreso</span><span class="s2">;</span>
+
+    <span class="s0">private int </span><span class="s1">intentos </span><span class="s2">= </span><span class="s4">5</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">comodines </span><span class="s2">= </span><span class="s4">3</span><span class="s2">;</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">public void </span><span class="s1">initialize</span><span class="s2">() {</span>
+
+        <span class="s1">Image logo </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span>
+                <span class="s1">Objects</span><span class="s2">.</span><span class="s1">requireNonNull</span><span class="s2">(</span><span class="s1">getClass</span><span class="s2">().</span><span class="s1">getResourceAsStream</span><span class="s2">(</span><span class="s3">&quot;/com/example/soleclipsadoproyecto/Logosoleclipsado.2-removebg-preview.png&quot;</span><span class="s2">))</span>
+        <span class="s2">);</span>
+        <span class="s1">imgLogo</span><span class="s2">.</span><span class="s1">setImage</span><span class="s2">(</span><span class="s1">logo</span><span class="s2">);</span>
+
+        <span class="s1">imgLogo</span><span class="s2">.</span><span class="s1">sceneProperty</span><span class="s2">().</span><span class="s1">addListener</span><span class="s2">((</span><span class="s1">obs</span><span class="s2">, </span><span class="s1">oldScene</span><span class="s2">, </span><span class="s1">newScene</span><span class="s2">) </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">newScene </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s1">newScene</span><span class="s2">.</span><span class="s1">getRoot</span><span class="s2">().</span><span class="s1">setStyle</span><span class="s2">(</span>
+                        <span class="s3">&quot;-fx-background-image: url('&quot; </span><span class="s2">+</span>
+                                <span class="s1">getClass</span><span class="s2">().</span><span class="s1">getResource</span><span class="s2">(</span><span class="s3">&quot;/com/example/soleclipsadoproyecto/fondosoleclipsadojuego.png&quot;</span><span class="s2">).</span><span class="s1">toExternalForm</span><span class="s2">() +</span>
+                                <span class="s3">&quot;');&quot; </span><span class="s2">+</span>
+                                <span class="s3">&quot;-fx-background-size: cover;&quot; </span><span class="s2">+</span>
+                                <span class="s3">&quot;-fx-background-position: center;&quot;</span>
+                <span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+        <span class="s5">// Ocultar panel de juego</span>
+        <span class="s1">panelJuego</span><span class="s2">.</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">panelJuego</span><span class="s2">.</span><span class="s1">setManaged</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">lblIntentos</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Intentos: &quot; </span><span class="s2">+ </span><span class="s1">intentos</span><span class="s2">);</span>
+        <span class="s1">lblComodines</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Comodines: &quot; </span><span class="s2">+ </span><span class="s1">comodines</span><span class="s2">);</span>
+
+        <span class="s1">Font</span><span class="s2">.</span><span class="s1">loadFont</span><span class="s2">(</span>
+                <span class="s1">getClass</span><span class="s2">().</span><span class="s1">getResourceAsStream</span><span class="s2">(</span><span class="s3">&quot;/com/example/soleclipsadoproyecto/PressStart2P-Regular.ttf&quot;</span><span class="s2">),</span>
+                <span class="s4">24</span>
+        <span class="s2">);</span>
+
+        <span class="s1">DropShadow glow1 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DropShadow</span><span class="s2">(</span><span class="s4">140</span><span class="s2">, </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">RED</span><span class="s2">);</span>
+        <span class="s1">DropShadow glow2 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DropShadow</span><span class="s2">(</span><span class="s4">230</span><span class="s2">, </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">DARKRED</span><span class="s2">);</span>
+
+        <span class="s1">glow1</span><span class="s2">.</span><span class="s1">setInput</span><span class="s2">(</span><span class="s1">glow2</span><span class="s2">);</span>
+
+        <span class="s1">imgLogo</span><span class="s2">.</span><span class="s1">setEffect</span><span class="s2">(</span><span class="s1">glow1</span><span class="s2">);</span>
+
+        <span class="s1">DropShadow glow </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DropShadow</span><span class="s2">();</span>
+        <span class="s1">glow</span><span class="s2">.</span><span class="s1">setColor</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">WHITE</span><span class="s2">);</span>
+        <span class="s1">glow</span><span class="s2">.</span><span class="s1">setRadius</span><span class="s2">(</span><span class="s4">15</span><span class="s2">);</span>
+        <span class="s1">glow</span><span class="s2">.</span><span class="s1">setSpread</span><span class="s2">(</span><span class="s4">0.6</span><span class="s2">);</span>
+
+        <span class="s1">lblTitulo</span><span class="s2">.</span><span class="s1">setEffect</span><span class="s2">(</span><span class="s1">glow</span><span class="s2">);</span>
+
+    <span class="s2">}</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">private void </span><span class="s1">actualizarPalabra</span><span class="s2">() {</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">isEmpty</span><span class="s2">()) </span><span class="s0">return</span><span class="s2">;</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">progreso</span><span class="s2">.</span><span class="s1">length</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">i </span><span class="s2">&gt;= </span><span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">size</span><span class="s2">()) </span><span class="s0">break</span><span class="s2">;</span>
+
+            <span class="s1">TextField campo </span><span class="s2">= (</span><span class="s1">TextField</span><span class="s2">) </span><span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">);</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">progreso</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] != </span><span class="s3">'_' </span><span class="s2">&amp;&amp; </span><span class="s1">campo</span><span class="s2">.</span><span class="s1">getText</span><span class="s2">().</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+                <span class="s1">campo</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">String</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">progreso</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]).</span><span class="s1">toLowerCase</span><span class="s2">());</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">actualizarSol</span><span class="s2">() {</span>
+        <span class="s1">String ruta </span><span class="s2">= </span><span class="s0">switch </span><span class="s2">(</span><span class="s1">intentos</span><span class="s2">) {</span>
+            <span class="s0">case </span><span class="s4">5 </span><span class="s1">-&gt; </span><span class="s3">&quot;soleclipsado.0.jpeg&quot;</span><span class="s2">;</span>
+            <span class="s0">case </span><span class="s4">4 </span><span class="s1">-&gt; </span><span class="s3">&quot;soleclipsado.1.jpeg&quot;</span><span class="s2">;</span>
+            <span class="s0">case </span><span class="s4">3 </span><span class="s1">-&gt; </span><span class="s3">&quot;soleclipsado.2.jpeg&quot;</span><span class="s2">;</span>
+            <span class="s0">case </span><span class="s4">2 </span><span class="s1">-&gt; </span><span class="s3">&quot;soleclipsado.3.jpeg&quot;</span><span class="s2">;</span>
+            <span class="s0">case </span><span class="s4">1 </span><span class="s1">-&gt; </span><span class="s3">&quot;soleclipsado.4.jpeg&quot;</span><span class="s2">;</span>
+            <span class="s0">case </span><span class="s4">0 </span><span class="s1">-&gt; </span><span class="s3">&quot;soleclipsado.5.jpeg&quot;</span><span class="s2">;</span>
+            <span class="s0">default </span><span class="s1">-&gt; </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+        <span class="s2">};</span>
+
+        <span class="s1">Image imagen </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span>
+                <span class="s1">Objects</span><span class="s2">.</span><span class="s1">requireNonNull</span><span class="s2">(</span><span class="s1">getClass</span><span class="s2">().</span><span class="s1">getResourceAsStream</span><span class="s2">(</span><span class="s3">&quot;/com/example/soleclipsadoproyecto/&quot; </span><span class="s2">+ </span><span class="s1">ruta</span><span class="s2">))</span>
+        <span class="s2">);</span>
+
+        <span class="s1">imgSol</span><span class="s2">.</span><span class="s1">setImage</span><span class="s2">(</span><span class="s1">imagen</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">public void </span><span class="s1">iniciarJuego</span><span class="s2">() {</span>
+
+        <span class="s1">palabraSecreta </span><span class="s2">= </span><span class="s1">txtPalabraSecreta</span><span class="s2">.</span><span class="s1">getText</span><span class="s2">().</span><span class="s1">toUpperCase</span><span class="s2">();</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s3">&quot; &quot;</span><span class="s2">)) {</span>
+            <span class="s1">lblMensaje</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;¡No se permiten espacios!&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &lt; </span><span class="s4">6 </span><span class="s2">|| </span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &gt; </span><span class="s4">12</span><span class="s2">) {</span>
+            <span class="s1">lblMensaje</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;¡Debe tener entre 6 y 12 letras!&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">matches</span><span class="s2">(</span><span class="s3">&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ]+&quot;</span><span class="s2">)) {</span>
+            <span class="s1">lblMensaje</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;¡Solo se permiten letras sin acento!&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">lblMensaje</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+
+        <span class="s1">progreso </span><span class="s2">= </span><span class="s0">new char</span><span class="s2">[</span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">length</span><span class="s2">()];</span>
+
+        <span class="s1">Arrays</span><span class="s2">.</span><span class="s1">fill</span><span class="s2">(</span><span class="s1">progreso</span><span class="s2">, </span><span class="s3">'_'</span><span class="s2">);</span>
+
+        <span class="s1">intentos </span><span class="s2">= </span><span class="s4">5</span><span class="s2">;</span>
+        <span class="s1">comodines </span><span class="s2">= </span><span class="s4">3</span><span class="s2">;</span>
+
+        <span class="s1">lblIntentos</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Intentos: &quot; </span><span class="s2">+ </span><span class="s1">intentos</span><span class="s2">);</span>
+        <span class="s1">lblComodines</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Comodines: &quot; </span><span class="s2">+ </span><span class="s1">comodines</span><span class="s2">);</span>
+
+        <span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">clear</span><span class="s2">();</span>
+        <span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">setSpacing</span><span class="s2">(</span><span class="s4">15</span><span class="s2">);</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">length</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+
+            <span class="s1">TextField campo </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TextField</span><span class="s2">();</span>
+
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">setPrefWidth</span><span class="s2">(</span><span class="s4">50</span><span class="s2">);</span>
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">setPrefHeight</span><span class="s2">(</span><span class="s4">40</span><span class="s2">);</span>
+
+
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s1">fuentePixel</span><span class="s2">);</span>
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">setAlignment</span><span class="s2">(</span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Pos</span><span class="s2">.</span><span class="s1">CENTER</span><span class="s2">);</span>
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">setStyle</span><span class="s2">(</span>
+                    <span class="s3">&quot;-fx-background-color: transparent;&quot; </span><span class="s2">+</span>
+                            <span class="s3">&quot;-fx-text-fill: white;&quot; </span><span class="s2">+</span>
+                            <span class="s3">&quot;-fx-border-color: red;&quot; </span><span class="s2">+</span>
+                            <span class="s3">&quot;-fx-border-width: 0 0 3 0;&quot;</span>
+            <span class="s2">);</span>
+
+            <span class="s1">DropShadow glowCampo </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DropShadow</span><span class="s2">();</span>
+            <span class="s1">glowCampo</span><span class="s2">.</span><span class="s1">setColor</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">RED</span><span class="s2">);</span>
+            <span class="s1">glowCampo</span><span class="s2">.</span><span class="s1">setRadius</span><span class="s2">(</span><span class="s4">10</span><span class="s2">);</span>
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">setEffect</span><span class="s2">(</span><span class="s1">glowCampo</span><span class="s2">);</span>
+
+            <span class="s0">int </span><span class="s1">index </span><span class="s2">= </span><span class="s1">i</span><span class="s2">;</span>
+
+            <span class="s1">campo</span><span class="s2">.</span><span class="s1">textProperty</span><span class="s2">().</span><span class="s1">addListener</span><span class="s2">((</span><span class="s1">obs</span><span class="s2">, </span><span class="s1">oldText</span><span class="s2">, </span><span class="s1">newText</span><span class="s2">) </span><span class="s1">-&gt; </span><span class="s2">{</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">newText</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &gt; </span><span class="s4">1</span><span class="s2">) {</span>
+                    <span class="s1">campo</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">newText</span><span class="s2">.</span><span class="s1">substring</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s4">1</span><span class="s2">));</span>
+                    <span class="s0">return</span><span class="s2">;</span>
+                <span class="s2">}</span>
+
+                <span class="s0">if </span><span class="s2">(!</span><span class="s1">newText</span><span class="s2">.</span><span class="s1">matches</span><span class="s2">(</span><span class="s3">&quot;[a-zA-ZáéíóúÁÉÍÓÚñÑ]&quot;</span><span class="s2">)) {</span>
+                    <span class="s1">campo</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+                    <span class="s0">return</span><span class="s2">;</span>
+                <span class="s2">}</span>
+
+                <span class="s0">char </span><span class="s1">letra </span><span class="s2">= </span><span class="s1">newText</span><span class="s2">.</span><span class="s1">toUpperCase</span><span class="s2">().</span><span class="s1">charAt</span><span class="s2">(</span><span class="s4">0</span><span class="s2">);</span>
+                <span class="s0">boolean </span><span class="s1">acierto </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">normalizar</span><span class="s2">(</span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">index</span><span class="s2">)) == </span><span class="s1">normalizar</span><span class="s2">(</span><span class="s1">letra</span><span class="s2">)) {</span>
+                    <span class="s1">progreso</span><span class="s2">[</span><span class="s1">index</span><span class="s2">] = </span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">index</span><span class="s2">);</span>
+                    <span class="s1">acierto </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+                <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                    <span class="s1">campo</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+                <span class="s2">}</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">acierto</span><span class="s2">) {</span>
+                    <span class="s1">campo</span><span class="s2">.</span><span class="s1">setEditable</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+                <span class="s2">}</span>
+
+                <span class="s0">if </span><span class="s2">(!</span><span class="s1">acierto</span><span class="s2">) {</span>
+                    <span class="s1">intentos</span><span class="s2">--;</span>
+                    <span class="s1">lblIntentos</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Intentos: &quot; </span><span class="s2">+ </span><span class="s1">intentos</span><span class="s2">);</span>
+                    <span class="s1">actualizarSol</span><span class="s2">();</span>
+                <span class="s2">}</span>
+
+                <span class="s1">actualizarPalabra</span><span class="s2">();</span>
+
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s0">new </span><span class="s1">String</span><span class="s2">(</span><span class="s1">progreso</span><span class="s2">).</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">palabraSecreta</span><span class="s2">)) {</span>
+                    <span class="s1">Alert alert </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Alert</span><span class="s2">(</span><span class="s1">Alert</span><span class="s2">.</span><span class="s1">AlertType</span><span class="s2">.</span><span class="s1">INFORMATION</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">setTitle</span><span class="s2">(</span><span class="s3">&quot;Juego terminado&quot;</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">setHeaderText</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">setContentText</span><span class="s2">(</span><span class="s3">&quot;¡Has ganado!&quot;</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">showAndWait</span><span class="s2">();</span>
+                    <span class="s1">terminarJuego</span><span class="s2">();</span>
+                <span class="s2">}</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">intentos </span><span class="s2">== </span><span class="s4">0</span><span class="s2">) {</span>
+                    <span class="s1">Alert alert </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Alert</span><span class="s2">(</span><span class="s1">Alert</span><span class="s2">.</span><span class="s1">AlertType</span><span class="s2">.</span><span class="s1">INFORMATION</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">setTitle</span><span class="s2">(</span><span class="s3">&quot;Juego terminado&quot;</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">setHeaderText</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">setContentText</span><span class="s2">(</span><span class="s3">&quot;Perdiste. La palabra era: &quot; </span><span class="s2">+ </span><span class="s1">palabraSecreta</span><span class="s2">);</span>
+                    <span class="s1">alert</span><span class="s2">.</span><span class="s1">showAndWait</span><span class="s2">();</span>
+                    <span class="s1">terminarJuego</span><span class="s2">();</span>
+                <span class="s2">}</span>
+            <span class="s2">});</span>
+
+            <span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">campo</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">actualizarPalabra</span><span class="s2">();</span>
+        <span class="s1">actualizarSol</span><span class="s2">();</span>
+
+        <span class="s1">panelInicio</span><span class="s2">.</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">panelInicio</span><span class="s2">.</span><span class="s1">setManaged</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">panelJuego</span><span class="s2">.</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+        <span class="s1">panelJuego</span><span class="s2">.</span><span class="s1">setManaged</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+
+        <span class="s1">txtPalabraSecreta</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+
+        <span class="s1">root</span><span class="s2">.</span><span class="s1">setStyle</span><span class="s2">(</span><span class="s3">&quot;-fx-background-color: black;&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">public void </span><span class="s1">usarComodin</span><span class="s2">() {</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">comodines </span><span class="s2">&lt;= </span><span class="s4">0</span><span class="s2">) </span><span class="s0">return</span><span class="s2">;</span>
+
+        <span class="s0">int </span><span class="s1">posicion</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s0">new </span><span class="s1">String</span><span class="s2">(</span><span class="s1">progreso</span><span class="s2">).</span><span class="s1">contains</span><span class="s2">(</span><span class="s3">&quot;_&quot;</span><span class="s2">)) </span><span class="s0">return</span><span class="s2">;</span>
+        <span class="s0">do </span><span class="s2">{</span>
+            <span class="s1">posicion </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) (</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">length</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">while </span><span class="s2">(</span><span class="s1">progreso</span><span class="s2">[</span><span class="s1">posicion</span><span class="s2">] != </span><span class="s3">'_'</span><span class="s2">);</span>
+
+        <span class="s1">progreso</span><span class="s2">[</span><span class="s1">posicion</span><span class="s2">] = </span><span class="s1">palabraSecreta</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">posicion</span><span class="s2">);</span>
+
+        <span class="s1">comodines</span><span class="s2">--;</span>
+        <span class="s1">lblComodines</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Comodines: &quot; </span><span class="s2">+ </span><span class="s1">comodines</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">comodines </span><span class="s2">== </span><span class="s4">0</span><span class="s2">) {</span>
+            <span class="s1">btnComodin</span><span class="s2">.</span><span class="s1">setDisable</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">actualizarPalabra</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@FXML</span>
+    <span class="s0">public void </span><span class="s1">reiniciarJuego</span><span class="s2">() {</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Reiniciando...&quot;</span><span class="s2">);</span>
+
+        <span class="s1">palabraSecreta </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+        <span class="s1">progreso </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+
+        <span class="s1">intentos </span><span class="s2">= </span><span class="s4">5</span><span class="s2">;</span>
+        <span class="s1">comodines </span><span class="s2">= </span><span class="s4">3</span><span class="s2">;</span>
+
+        <span class="s1">lblIntentos</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Intentos: &quot; </span><span class="s2">+ </span><span class="s1">intentos</span><span class="s2">);</span>
+        <span class="s1">lblComodines</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s3">&quot;Comodines: &quot; </span><span class="s2">+ </span><span class="s1">comodines</span><span class="s2">);</span>
+
+        <span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">clear</span><span class="s2">();</span>
+
+        <span class="s1">btnComodin</span><span class="s2">.</span><span class="s1">setDisable</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">panelInicio</span><span class="s2">.</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+        <span class="s1">panelInicio</span><span class="s2">.</span><span class="s1">setManaged</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+
+        <span class="s1">panelJuego</span><span class="s2">.</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">panelJuego</span><span class="s2">.</span><span class="s1">setManaged</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">root</span><span class="s2">.</span><span class="s1">setStyle</span><span class="s2">(</span>
+                <span class="s3">&quot;-fx-background-image: url('&quot; </span><span class="s2">+</span>
+                        <span class="s1">getClass</span><span class="s2">().</span><span class="s1">getResource</span><span class="s2">(</span><span class="s3">&quot;/com/example/soleclipsadoproyecto/fondosoleclipsadojuego.png&quot;</span><span class="s2">).</span><span class="s1">toExternalForm</span><span class="s2">() +</span>
+                        <span class="s3">&quot;');&quot; </span><span class="s2">+</span>
+                        <span class="s3">&quot;-fx-background-size: cover;&quot; </span><span class="s2">+</span>
+                        <span class="s3">&quot;-fx-background-position: center;&quot;</span>
+        <span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">terminarJuego</span><span class="s2">() {</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">var nodo </span><span class="s2">: </span><span class="s1">hboxLetras</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">()) {</span>
+            <span class="s2">((</span><span class="s1">TextField</span><span class="s2">) </span><span class="s1">nodo</span><span class="s2">).</span><span class="s1">setEditable</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">btnComodin</span><span class="s2">.</span><span class="s1">setDisable</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+
+        <span class="s1">btnReiniciar</span><span class="s2">.</span><span class="s1">setVisible</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private char </span><span class="s1">normalizar</span><span class="s2">(</span><span class="s0">char </span><span class="s1">c</span><span class="s2">) {</span>
+        <span class="s1">c </span><span class="s2">= </span><span class="s1">Character</span><span class="s2">.</span><span class="s1">toLowerCase</span><span class="s2">(</span><span class="s1">c</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">c </span><span class="s2">== </span><span class="s3">'á'</span><span class="s2">) </span><span class="s0">return </span><span class="s3">'a'</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">c </span><span class="s2">== </span><span class="s3">'é'</span><span class="s2">) </span><span class="s0">return </span><span class="s3">'e'</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">c </span><span class="s2">== </span><span class="s3">'í'</span><span class="s2">) </span><span class="s0">return </span><span class="s3">'i'</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">c </span><span class="s2">== </span><span class="s3">'ó'</span><span class="s2">) </span><span class="s0">return </span><span class="s3">'o'</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">c </span><span class="s2">== </span><span class="s3">'ú'</span><span class="s2">) </span><span class="s0">return </span><span class="s3">'u'</span><span class="s2">;</span>
+
+        <span class="s0">return </span><span class="s1">c</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span></pre>
+</body>
+</html>
